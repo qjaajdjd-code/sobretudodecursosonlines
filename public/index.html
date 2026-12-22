@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CURSOS ONLINE — Conhecimento e criatividade em um só lugar</title>
+  <meta name="description" content="Encontre cursos e materiais digitais para aprender coisas novas, desenvolver habilidades e ampliar seus conhecimentos.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CURSOS ONLINE — Conhecimento e criatividade em um só lugar">
+  <meta property="og:description" content="Encontre cursos e materiais digitais para aprender coisas novas, desenvolver habilidades e ampliar seus conhecimentos.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e40af;
+      --accent: #0ea5e9;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --shadow: 0 10px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.04);
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: var(--white);
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e40af 0%, #0ea5e9 100%);
+      color: white;
+      padding: 80px 24px 90px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .hero .slogan {
+      font-size: 1.25rem;
+      opacity: 0.95;
+      margin-bottom: 28px;
+      font-weight: 400;
+    }
+
+    .hero p {
+      max-width: 580px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      opacity: 0.9;
+      line-height: 1.7;
+    }
+
+    /* Products */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 70px 24px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-light);
+      margin-bottom: 48px;
+      font-size: 1.05rem;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+      gap: 32px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -8px rgb(0 0 0 / 0.12);
+    }
+
+    .card-img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 5 / 4;
+      background: #0f172a;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .card-body {
+      padding: 24px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .card p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      flex-grow: 1;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-align: center;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #fbbf24;
+      outline-offset: 3px;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .filters[hidden],
+    .card[hidden] { display: none; }
+
+    .chip {
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--white);
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+
+    .chip[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--white);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+      .card:hover { transform: none; }
+    }
+
+    /* How to buy */
+    .how {
+      background: #f1f5f9;
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .how h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .how p {
+      color: var(--text-light);
+      max-width: 500px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 40px 24px;
+      margin-top: 40px;
+    }
+
+    footer .brand {
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    footer p {
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 60px 20px 70px;
+      }
+      .section {
+        padding: 50px 20px;
+      }
+      .filters {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        margin-inline: -20px;
+        padding: 4px 20px 12px;
+        scrollbar-width: none;
+      }
+      .chip { flex: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <a href="/" style="text-decoration:none; display:flex; align-items:center;">
+        <img src="/logo.svg" alt="CURSOS ONLINE" style="height: 48px; width: auto;">
+      </a>
+    </div>
+  </header>
+
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>CURSOS ONLINE</h1>
+    <p class="slogan">Conhecimento e criatividade em um só lugar!</p>
+    <p>Encontre cursos e materiais digitais para aprender coisas novas, desenvolver habilidades e ampliar seus conhecimentos.</p>
+  </section>
+
+  <!-- Products -->
+  <section class="section">
+    <h2 class="section-title">Nossos produtos</h2>
+    <p class="section-subtitle">Escolha o curso ideal para você e comece a aprender hoje</p>
+
+    <div class="filters" role="group" aria-label="Filtrar cursos por assunto" hidden>
+      <button type="button" class="chip" data-filter="todos" aria-pressed="true">Todos</button>
+      <button type="button" class="chip" data-filter="redes" aria-pressed="false">Redes sociais</button>
+      <button type="button" class="chip" data-filter="ia" aria-pressed="false">Inteligência artificial</button>
+      <button type="button" class="chip" data-filter="renda" aria-pressed="false">Renda e negócios</button>
+      <button type="button" class="chip" data-filter="bem" aria-pressed="false">Fé e saúde</button>
+      <button type="button" class="chip" data-filter="arte" aria-pressed="false">Artesanato</button>
+      <button type="button" class="chip" data-filter="estudos" aria-pressed="false">Concursos</button>
+    </div>
+    <p class="sr-only" id="status" role="status"></p>
+
+    <div class="products">
+
+      <article class="card" data-cat="redes">
+        <img src="/.netlify/images?url=/img/zap-suite.jpg&amp;w=720&amp;fm=webp" srcset="/.netlify/images?url=/img/zap-suite.jpg&amp;w=400&amp;fm=webp 400w, /.netlify/images?url=/img/zap-suite.jpg&amp;w=720&amp;fm=webp 720w, /.netlify/images?url=/img/zap-suite.jpg&amp;w=1080&amp;fm=webp 1080w" sizes="(max-width: 700px) 92vw, (max-width: 1040px) 46vw, 340px" width="720" height="576" alt="Capa: Zap Suite" class="card-img">
+        <div class="card-body">
+          <h3>Zap Suite</h3>
+          <p>Para quem quer usar o WhatsApp para atender e vender.</p>
+          <a href="https://pay.kiwify.com.br/DSYhVzG" class="btn" target="_blank" rel="noopener" aria-label="Comprar Zap Suite">COMPRAR</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="redes">
+        <img src="/.netlify/images?url=/img/instamagic.jpg&amp;w=720&amp;fm=webp" srcset="/.netlify/images?url=/img/instamagic.jpg&amp;w=400&amp;fm=webp 400w, /.netlify/images?url=/img/instamagic.jpg&amp;w=720&amp;fm=webp 720w, /.netlify/images?url=/img/instamagic.jpg&amp;w=1080&amp;fm=webp 1080w" sizes="(max-width: 700px) 92vw, (max-width: 1040px) 46vw, 340px" width="720" height="576" alt="Capa: Instamagic" class="card-img">
+        <div class="card-body">
+          <h3>Instamagic</h3>
+          <p>Para quem quer melhorar a presença no Instagram.</p>
+          <a href="https://pay.kiwify.com.br/bz1jt2z" class="btn" target="_blank" rel="noopener" aria-label="Comprar Instamagic">COMPRAR</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="redes">
+        <img src="/.netlify/images?url=/img/metodo-zn-tiktok.jpg&amp;w=720&amp;fm=webp" srcset="/.netlify/images?url=/img/metodo-zn-tiktok.jpg&amp;w=400&amp;fm=webp 400w, /.netlify/images?url=/img/metodo-zn-tiktok.jpg&amp;w=720&amp;fm=webp 720w, /.netlify/images?url=/img/metodo-zn-tiktok.jpg&amp;w=1080&amp;fm=webp 1080w" sizes="(max-width: 700px) 92vw, (max-width: 1040px) 46vw, 340px" width="720" height="576" alt="Capa: Método ZN TikTok" class="card-img">
+        <div class="card-body">
+          <h3>Método ZN TikTok</h3>
+          <p>Um método para quem quer trabalhar com o TikTok.</p>
+          <a href="https://pay.kiwify.com.br/rAYgDFp" class="btn" target="_blank" rel="noopener" aria-label="Comprar Método ZN TikTok">COMPRAR</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="redes ia">
+        <img src="/.netlify/images?url=/img/metodo-ia-tiktok.jpg&amp;w=720&amp;fm=webp" srcset="/.netlify/images?url=/img/metodo-ia-tiktok.jpg&amp;w=400&amp;fm=webp 400w, /.netlify/images?url=/img/metodo-ia-tiktok.jpg&amp;w=720&amp;fm=webp 720w, /.netlify/images?url=/img/metodo-ia-tiktok.jpg&amp;w=1080&amp;fm=webp 1080w" sizes="(max-width: 700px) 92vw, (max-width: 1040px) 46vw, 340px" width="720" height="576" alt="Capa: Método IA — Escola de IA de TikTok" class="card-img" loading="lazy">
+        <div class="card-body">
+          <h3>Método IA — Escola de IA de TikTok</h3>
+          <p>Aprenda a ganhar dinheiro com o TikTok usando inteligência artificial.</p>
+          <a href="https://pay.kiwify.com.br/CMLOtZj" class="btn" target="_blank" rel="noopener" aria-label="Comprar Método IA — Escola de IA de TikTok">COMPRAR</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="redes">
+        <img src="/.netlify/images?url=/img/venda-shop-tiktok.jpg&amp;w=720&amp;fm=webp" srcset="/.netlify/images?url=/img/venda-shop-tiktok.jpg&amp;w=400&amp;fm=webp 400w, /.netlify/images?url=/img/venda-shop-tiktok.jpg&amp;w=720&amp;fm=webp 720w, /.netlify/images?url=/img/venda-shop-tiktok.jpg&amp;w=1080&amp;fm=webp 1080w" sizes="(max-width: 700px) 92vw, (max-width: 1040px) 46vw, 340px" width="720" height="576" alt="Capa: Venda Shop TikTok" class="card-img" loading="lazy">
+        <div class="card-body">
+          <h3>Venda Shop TikTok</h3>
+          <p>Aprenda a vender no TikTok.</p>
+          <a href="https://pay.kiwify.com.br/npl0Ri6" class="btn" target="_blank" rel="noopener" aria-label="Comprar Venda Shop TikTok">COMPRAR</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="ia">
+        <img src="/.netlify/images?url=/img/escola-de-ia.jpg&amp;w=720&amp;fm=webp" srcset="/.netlify/images?url=/img/escola-de-ia.jpg&amp;w=400&amp;fm=webp 400w, /.netlify/images?url=/img/escola-de-ia.jpg&amp;w=720&amp;fm=webp 720w, /.netlify/images?url=/img/escola-de-ia.jpg&amp;w=1080&amp;fm=webp 1080w" sizes="(max-width: 700px) 92vw, (max-width: 1040px) 46vw, 340px" width="720" height="576" alt="Capa: Escola de IA" class="card-img" loading="lazy">
+        <div class="card-body">
+          <h3>Escola de IA</h3>
+          <p>Aprenda a fazer dinheiro com inteligência artificial.</p>
+          <a href="https://pay.kiwify.com.br/4fVkkka" class="btn" target="_blank" rel="noopener" aria-label="Comprar Escola de IA">COMPRAR</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="bem">
+        <img src="/.netlify/images?url=/img/21-dias-com-deus.jpg&amp;w=720&amp;fm=webp" srcset="/.netlify/images?url=/img/21-dias-com-deus.jpg&amp;w=400&amp;fm=webp 400w, /.netlify/images?url=/img/21-dias-com-deus.jpg&amp;w=720&amp;fm=webp 720w, /.netlify/images?url=/img/21-dias-com-deus.jpg&amp;w=1080&amp;fm=webp 1080w" sizes="(max-width: 700px) 92vw, (max-width: 1040px) 46vw, 340px" width="720" height="576" alt="Capa: 21 Dias com Deus" class="card-img" loading="lazy">
+        <div class="card-body">
+          <h3>21 Dias com Deus</h3>
+          <p>Uma jornada de 21 dias para se aproximar de Deus.</p>
+          <a href="https://pay.kiwify.com.br/bVrgilz" class="btn" target="_blank" rel="noopener" aria-label="Comprar 21 Dias com Deus">COMPRAR</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="renda">
+        <img src="/.netlify/images?url=/img/comunidade-milhas.jpg&amp;w=720&amp;fm=webp" srcset="/.netlify/images?url=/img/comunidade-milhas.jpg&amp;w=400&amp;fm=webp 400w, /.netlify/images?url=/img/comunidade-milhas.jpg&amp;w=720&amp;fm=webp 720w, /.netlify/images?url=/img/comunidade-milhas.jpg&amp;w=1080&amp;fm=webp 1080w" sizes="(max-width: 700px) 92vw, (max-width: 1040px) 46vw, 340px" width="720" height="576" alt="Capa: Comunidade Milhas 3.0" class="card-img" loading="lazy">
+        <div class="card-body">
+          <h3>Comunidade Milhas 3.0</h3>
+          <p>Uma comunidade para quem quer aprender sobre milhas aéreas.</p>
+          <a href="https://pay.kiwify.com.br/so8dajO" class="btn" target="_blank" rel="noopener" aria-label="Comprar Comunidade Milhas 3.0">COMPRAR</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="bem">
+        <img src="/.netlify/images?url=/img/desafio-calistenia.jpg&amp;w=720&amp;fm=webp" srcset="/.netlify/images?url=/img/desafio-calistenia.jpg&amp;w=400&amp;fm=webp 400w, /.netlify/images?url=/img/desafio-calistenia.jpg&amp;w=720&amp;fm=webp 720w, /.netlify/images?url=/img/desafio-calistenia.jpg&amp;w=1080&amp;fm=webp 1080w" sizes="(max-width: 700px) 92vw, (max-width: 1040px) 46vw, 340px" width="720" height="576" alt="Capa: Desafio 21 Dias de Calistenia" class="card-img" loading="lazy">
+        <div class="card-body">
+          <h3>Desafio 21 Dias de Calistenia</h3>
+          <p>Um desafio de 21 dias de exercícios com o peso do próprio corpo.</p>
+          <a href="https://pay.kiwify.com.br/HqLjfv7" class="btn" target="_blank" rel="noopener" aria-label="Comprar Desafio 21 Dias de Calistenia">COMPRAR</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="renda">
+        <img src="/.netlify/images?url=/img/renda-em-euro.jpg&amp;w=720&amp;fm=webp" srcset="/.netlify/images?url=/img/renda-em-euro.jpg&amp;w=400&amp;fm=webp 400w, /.netlify/images?url=/img/renda-em-euro.jpg&amp;w=720&amp;fm=webp 720w, /.netlify/images?url=/img/renda-em-euro.jpg&amp;w=1080&amp;fm=webp 1080w" sizes="(max-width: 700px) 92vw, (max-width: 1040px) 46vw, 340px" width="720" height="576" alt="Capa: Renda em Euro" class="card-img" loading="lazy">
+        <div class="card-body">
+          <h3>Renda em Euro</h3>
+          <p>Para quem quer aprender sobre ganhos em euro.</p>
+          <a href="https://pay.kiwify.com.br/Y2Msoph" class="btn" target="_blank" rel="noopener" aria-label="Comprar Renda em Euro">COMPRAR</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="arte">
+        <img src="/.netlify/images?url=/img/escultura-livros.jpg&amp;w=720&amp;fm=webp" srcset="/.netlify/images?url=/img/escultura-livros.jpg&amp;w=400&amp;fm=webp 400w, /.netlify/images?url=/img/escultura-livros.jpg&amp;w=720&amp;fm=webp 720w, /.netlify/images?url=/img/escultura-livros.jpg&amp;w=1080&amp;fm=webp 1080w" sizes="(max-width: 700px) 92vw, (max-width: 1040px) 46vw, 340px" width="720" height="576" alt="Capa: Curso de Escultura de Livros" class="card-img" loading="lazy">
+        <div class="card-body">
+          <h3>Curso de Escultura de Livros</h3>
+          <p>Aprenda técnicas criativas de escultura artística com páginas de livros.</p>
+          <a href="https://pay.kiwify.com.br/6KMO8uY" class="btn" target="_blank" rel="noopener" aria-label="Comprar Curso de Escultura de Livros">COMPRAR</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="arte">
+        <img src="/.netlify/images?url=/img/cabo-esculpido.jpg&amp;w=720&amp;fm=webp" srcset="/.netlify/images?url=/img/cabo-esculpido.jpg&amp;w=400&amp;fm=webp 400w, /.netlify/images?url=/img/cabo-esculpido.jpg&amp;w=720&amp;fm=webp 720w, /.netlify/images?url=/img/cabo-esculpido.jpg&amp;w=1080&amp;fm=webp 1080w" sizes="(max-width: 700px) 92vw, (max-width: 1040px) 46vw, 340px" width="720" height="576" alt="Capa: Curso Cabo Esculpido" class="card-img" loading="lazy">
+        <div class="card-body">
+          <h3>Curso Cabo Esculpido</h3>
+          <p>Conheça o conteúdo e as técnicas de trabalho artesanal apresentadas no curso.</p>
+          <a href="https://pay.kiwify.com.br/0JB5N3B" class="btn" target="_blank" rel="noopener" aria-label="Comprar Curso Cabo Esculpido">COMPRAR</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="estudos">
+        <img src="/.netlify/images?url=/img/resumos-concursos.jpg&amp;w=720&amp;fm=webp" srcset="/.netlify/images?url=/img/resumos-concursos.jpg&amp;w=400&amp;fm=webp 400w, /.netlify/images?url=/img/resumos-concursos.jpg&amp;w=720&amp;fm=webp 720w, /.netlify/images?url=/img/resumos-concursos.jpg&amp;w=1080&amp;fm=webp 1080w" sizes="(max-width: 700px) 92vw, (max-width: 1040px) 46vw, 340px" width="720" height="576" alt="Capa: Resumos para Concursos Públicos" class="card-img" loading="lazy">
+        <div class="card-body">
+          <h3>Resumos para Concursos Públicos</h3>
+          <p>Materiais de estudo organizados para ajudar na preparação para concursos.</p>
+          <a href="https://pay.kiwify.com.br/Ukh5l8v" class="btn" target="_blank" rel="noopener" aria-label="Comprar Resumos para Concursos Públicos">COMPRAR</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="arte">
+        <img src="/.netlify/images?url=/img/rota-nota-10.jpg&amp;w=720&amp;fm=webp" srcset="/.netlify/images?url=/img/rota-nota-10.jpg&amp;w=400&amp;fm=webp 400w, /.netlify/images?url=/img/rota-nota-10.jpg&amp;w=720&amp;fm=webp 720w, /.netlify/images?url=/img/rota-nota-10.jpg&amp;w=1080&amp;fm=webp 1080w" sizes="(max-width: 700px) 92vw, (max-width: 1040px) 46vw, 340px" width="720" height="576" alt="Capa: Rota Nota 10 — Volta às Aulas 2027" class="card-img" loading="lazy">
+        <div class="card-body">
+          <h3>Rota Nota 10 — Volta às Aulas 2027</h3>
+          <p>Curso de papelaria escolar com Tia Rivânia e André Luiz. Aprenda a criar mascotinhos com IA, montar kits e divulgar no período de volta às aulas.</p>
+          <a href="https://pay.kiwify.com.br/PGUzbLL" class="btn" target="_blank" rel="noopener" aria-label="Comprar Rota Nota 10 — Volta às Aulas 2027">COMPRAR</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="renda">
+        <img src="/.netlify/images?url=/img/metodo-adl.jpg&amp;w=720&amp;fm=webp" srcset="/.netlify/images?url=/img/metodo-adl.jpg&amp;w=400&amp;fm=webp 400w, /.netlify/images?url=/img/metodo-adl.jpg&amp;w=720&amp;fm=webp 720w, /.netlify/images?url=/img/metodo-adl.jpg&amp;w=1080&amp;fm=webp 1080w" sizes="(max-width: 700px) 92vw, (max-width: 1040px) 46vw, 340px" width="720" height="576" alt="Capa: Método ADL" class="card-img" loading="lazy">
+        <div class="card-body">
+          <h3>Método ADL</h3>
+          <p>Aprenda o Método ADL com aulas práticas, estratégias simples e conhecimentos para aplicar no seu dia a dia.</p>
+          <a href="https://pay.kiwify.com.br/2jUbeUY" class="btn" target="_blank" rel="noopener" aria-label="Comprar Método ADL">COMPRAR</a>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- How to buy -->
+    <div class="how">
+      <h3>Como comprar?</h3>
+      <p>Escolha seu produto, clique em <strong>COMPRAR</strong> e finalize seu pagamento pela plataforma Kiwify.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="brand">CURSOS ONLINE</div>
+    <p>Aprenda algo novo hoje!</p>
+  </footer>
+
+  <script>
+    const filters = document.querySelector('.filters');
+    const cards = [...document.querySelectorAll('.card')];
+    const status = document.getElementById('status');
+    filters.hidden = false;
+    filters.addEventListener('click', (event) => {
+      const chip = event.target.closest('.chip');
+      if (!chip) return;
+      const wanted = chip.dataset.filter;
+      for (const other of filters.children) other.setAttribute('aria-pressed', String(other === chip));
+      let shown = 0;
+      for (const card of cards) {
+        card.hidden = wanted !== 'todos' && !card.dataset.cat.split(' ').includes(wanted);
+        if (!card.hidden) shown++;
+      }
+      status.textContent = shown === 1 ? '1 curso encontrado' : `${shown} cursos encontrados`;
+    });
+  </script>
+</body>
+</html>
